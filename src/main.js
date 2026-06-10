@@ -20,7 +20,7 @@ const DEFAULTS = {
   rotate: 0,
   fov: 40,
   volume: 35,
-  theme: 'classic',
+  theme: GROUP_C_THEME_NAME,
 };
 
 const SETTINGS_KEY = 'shiels-rubbox-settings';
