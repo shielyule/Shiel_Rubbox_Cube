@@ -1,0 +1,28 @@
+# Deploy dist/ to here.now when HERENOW_API_KEY is set in GitHub repo secrets.
+name: Deploy to here.now
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install here.now publish script
+        run: git clone --depth 1 https://github.com/heredotnow/skill.git /tmp/herenow-skill
+      - name: Publish to here.now
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+        run: |
+          /tmp/herenow-skill/here-now/scripts/publish.sh dist \
+            --slug shiel-rubbox-cube \
+            --client github-actions

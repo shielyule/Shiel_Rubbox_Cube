@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shiel's Rubbox Cube</title>
+  </head>
+  <body>
+    <div id="topbar">
+      <h1>Shiel's Rubbox Cube</h1>
+      <button class="btn" id="scrambleBtn" type="button">Scramble</button>
+      <button class="btn" id="solveBtn" type="button">Solve</button>
+      <button class="btn" id="undoBtn" type="button">Undo</button>
+      <button class="btn" id="resetBtn" type="button">Reset</button>
+      <button class="btn" id="gearBtn" type="button" title="Settings">⚙</button>
+      <div id="stats">
+        <span>Moves <b id="moveCount">0</b></span>
+        <span>Time <b id="timer">0:00</b></span>
+        <span>Best <b id="best">—</b></span>
+      </div>
+    </div>
+
+    <div id="panel">
+      <h2>Settings</h2>
+      <div class="row">
+        <div class="rowtop"><span>Cube size</span><b id="v-size">3×3</b></div>
+        <input type="range" id="s-size" min="2" max="5" step="1" />
+        <div class="hint">Changing size rebuilds the cube.</div>
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Turn speed</span><b id="v-speed">180 ms</b></div>
+        <input type="range" id="s-speed" min="60" max="600" step="10" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Scramble moves</span><b id="v-scrambleLen">25</b></div>
+        <input type="range" id="s-scrambleLen" min="5" max="60" step="1" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Sticker size</span><b id="v-stickerSize">0.84</b></div>
+        <input type="range" id="s-stickerSize" min="0.50" max="0.95" step="0.01" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Piece gap</span><b id="v-gap">0%</b></div>
+        <input type="range" id="s-gap" min="0.70" max="1.00" step="0.01" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Auto-rotate</span><b id="v-rotate">Off</b></div>
+        <input type="range" id="s-rotate" min="0" max="6" step="0.5" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Field of view</span><b id="v-fov">40°</b></div>
+        <input type="range" id="s-fov" min="25" max="75" step="1" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Sound volume</span><b id="v-volume">35%</b></div>
+        <input type="range" id="s-volume" min="0" max="100" step="5" />
+      </div>
+      <div class="row">
+        <div class="rowtop"><span>Color theme</span></div>
+        <select id="s-theme">
+          <option value="classic">Classic</option>
+          <option value="pastel">Pastel</option>
+          <option value="neon">Neon</option>
+          <option value="ocean">Ocean</option>
+          <option value="groupc">Group C</option>
+        </select>
+      </div>
+      <div class="hint">Settings are saved automatically and restored next time.</div>
+    </div>
+
+    <div id="banner"><div>Solved! 🎉</div></div>
+
+    <div id="help">
+      Drag a face to turn it &nbsp;·&nbsp; Drag the background to rotate the view &nbsp;·&nbsp;
+      Keys: <b>U D L R F B</b> (Shift = reverse) &nbsp;·&nbsp; <b>Z</b> = undo
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
